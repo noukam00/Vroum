@@ -15,6 +15,9 @@ namespace Vroum.Business.Services
 
         public Paiement EnregistrerPaiement(int locationId, decimal montant)
         {
+            if (montant <= 0)
+                throw new ArgumentException("Le montant du paiement doit etre superieur a zero.");
+
             var paiement = new Paiement
             {
                 Id = new Random().Next(100, 999),
@@ -35,7 +38,6 @@ namespace Vroum.Business.Services
             if (paiement == null || paiement.Statut == StatutPaiement.Rembourse)
                 return 0m;
 
-            // Remboursement integral si annulation avant la date limite
             if (dateAnnulation <= location.DateLimiteAnnulation)
             {
                 paiement.MontantRembourse = paiement.Montant;
@@ -50,7 +52,10 @@ namespace Vroum.Business.Services
 
         public decimal RembourserSurplus(Paiement paiement, decimal nouveauMontantDu)
         {
-            if (paiement.Montant > nouveauMontantDu)
+            if (paiement == null)
+                throw new ArgumentNullException(nameof(paiement));
+
+            if (paiement.Montant > nouveauMontantDu && nouveauMontantDu >= 0)
             {
                 decimal surplus = paiement.Montant - nouveauMontantDu;
                 paiement.MontantRembourse += surplus;
