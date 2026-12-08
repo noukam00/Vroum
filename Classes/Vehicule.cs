@@ -20,7 +20,12 @@ namespace Vroum.Classes
 
         public bool EstDisponiblePourLocation()
         {
-            return Statut == StatutVehicule.Disponible;
+            return Statut == StatutVehicule.Disponible && TarifJournalier > 0;
+        }
+
+        public string DescriptionComplete()
+        {
+            return $"{Marque} {Modele} ({Immatriculation})";
         }
     }
 }
