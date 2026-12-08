@@ -7,7 +7,8 @@ namespace Vroum.Business.Services
     {
         public string EncoderDonnees(string typeDocument, string reference, string details)
         {
-            string brut = $"{typeDocument}|{reference}|{details}";
+            string horodatage = DateTime.UtcNow.ToString("yyyyMMddHHmm");
+            string brut = $"{typeDocument}|{reference}|{details}|{horodatage}";
             string encoded = Convert.ToBase64String(Encoding.UTF8.GetBytes(brut));
             return $"VROUMQR:{encoded}";
         }
@@ -23,7 +24,8 @@ namespace Vroum.Business.Services
                 string base64 = codeQr.Substring("VROUMQR:".Length);
                 byte[] bytes = Convert.FromBase64String(base64);
                 donneesDecodees = Encoding.UTF8.GetString(bytes);
-                return donneesDecodees.Contains("|");
+                var morceaux = donneesDecodees.Split('|');
+                return morceaux.Length >= 3;
             }
             catch
             {
