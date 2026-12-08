@@ -18,6 +18,16 @@ namespace Vroum.Data.Repositories
 
         public List<Vehicule> GetTousVehicules() => _vehicules.ToList();
 
+        public List<Vehicule> GetVehiculesDisponibles() =>
+            _vehicules.Where(v => v.Statut == StatutVehicule.Disponible).ToList();
+
+        public void MettreEnMaintenance(int vehiculeId)
+        {
+            var v = GetVehiculeById(vehiculeId);
+            if (v != null)
+                v.Statut = StatutVehicule.EnMaintenance;
+        }
+
         public void AjouterLocation(Location location) => _locations.Add(location);
 
         public Location? GetLocationById(int id) =>
