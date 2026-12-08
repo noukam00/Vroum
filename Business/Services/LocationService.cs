@@ -17,11 +17,13 @@ namespace Vroum.Business.Services
 
         public bool EstDisponible(int vehiculeId, DateTime debut, DateTime fin)
         {
+            if (fin <= debut)
+                return false;
+
             var vehicule = _repo.GetVehiculeById(vehiculeId);
             if (vehicule == null || vehicule.Statut == StatutVehicule.EnMaintenance)
                 return false;
 
-            // Interdit tout chevauchement avec une location active non annulee
             var locations = _repo.GetLocationsParVehicule(vehiculeId)
                 .Where(l => l.Statut != StatutLocation.Annulee);
 
@@ -58,6 +60,12 @@ namespace Vroum.Business.Services
             string nomChauffeur = "",
             string telChauffeur = "")
         {
+            if (string.IsNullOrWhiteSpace(clientNom))
+                throw new ArgumentException("Le nom du client est obligatoire.");
+
+            if (avecChauffeur && string.IsNullOrWhiteSpace(nomChauffeur))
+                throw new ArgumentException("Le nom du chauffeur doit etre renseigne.");
+
             if (!EstDisponible(vehiculeId, debut, fin))
                 throw new InvalidOperationException("Vehicule indisponible sur cette periode ou en maintenance.");
 
