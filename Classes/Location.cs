@@ -30,5 +30,10 @@ namespace Vroum.Classes
             var jours = (DateFin.Date - DateDebut.Date).Days;
             return jours < 1 ? 1 : jours;
         }
+
+        public bool DatesValides()
+        {
+            return DateFin > DateDebut;
+        }
     }
 }
