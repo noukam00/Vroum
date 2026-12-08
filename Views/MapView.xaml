@@ -1,0 +1,10 @@
+<UserControl x:Class="Vroum.Views.MapView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border BorderBrush="#CCCCCC" BorderThickness="1" Padding="15" Margin="10">
+        <StackPanel>
+            <TextBlock Text="Suivi GPS de la flotte" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
+            <TextBlock Text="Visualisation des positions en temps reel des vehicules."/>
+        </StackPanel>
+    </Border>
+</UserControl>
