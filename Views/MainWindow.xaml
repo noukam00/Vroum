@@ -1,0 +1,18 @@
+<Window x:Class="Vroum.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Vroum - Gestion Flotte, Finance et Billetterie" Height="600" Width="960">
+    <Grid Margin="15">
+        <TabControl>
+            <TabItem Header="Flotte &amp; Locations">
+                <TextBlock Text="Gestion des vehicules, cautions et chauffeurs" Margin="15"/>
+            </TabItem>
+            <TabItem Header="Paiements &amp; Remboursements">
+                <TextBlock Text="Suivi financier, annulations et surplus" Margin="15"/>
+            </TabItem>
+            <TabItem Header="Tickets PDF &amp; QR Code">
+                <TextBlock Text="Generation de cartes d'embarquement, factures et controle QR" Margin="15"/>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
