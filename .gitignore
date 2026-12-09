@@ -2,3 +2,6 @@ Config/config.yaml
 bin/
 obj/
 .vs/
+Cache/
+*.user
+*.suo

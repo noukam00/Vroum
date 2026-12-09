@@ -6,6 +6,9 @@ database:
   password: CHANGE_ME
 map:
   provider: osm
+  cache_offline: true
+  cache_path: Cache/maps
+  refresh_interval_sec: 5
   default_lat: 3.8480
   default_lng: 11.5021
-  default_zoom: 12
+  default_zoom: 7

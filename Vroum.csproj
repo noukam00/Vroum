@@ -11,8 +11,15 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="GMap.NET.Core" Version="2.2.1" />
+    <PackageReference Include="GMap.NET.WinPresentation" Version="2.2.1" />
     <PackageReference Include="MySqlConnector" Version="3.0.0" />
     <PackageReference Include="YamlDotNet" Version="16.3.0" />
+  </ItemGroup>
+
+  <!-- La vue de connexion est encore vide : elle sera ajoutée avec le module d'authentification. -->
+  <ItemGroup>
+    <Page Remove="Views/LoginWindow.xaml" />
   </ItemGroup>
 
   <!-- Configuration externe copiée à côté de l'exécutable pour être lue au démarrage. -->
