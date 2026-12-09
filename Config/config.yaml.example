@@ -1,11 +1,20 @@
+# =============================================================================
+# Vroum - Modèle de configuration externe
+# -----------------------------------------------------------------------------
+# Dupliquer ce fichier en "Config/config.yaml" puis adapter les valeurs à votre
+# installation WampServer. Le fichier Config/config.yaml est ignoré par Git :
+# il ne doit jamais être versionné (identifiants locaux / réseau).
+# =============================================================================
+
 database:
-  host: localhost
-  port: 3306
-  name: vroum
-  user: root
-  password: CHANGE_ME
+  host: "127.0.0.1"          # "127.0.0.1" / "localhost" en local, ou IP du serveur WampServer en réseau
+  port: 3306                 # Port MySQL par défaut sous WampServer
+  name: "vroum_db"           # Base créée dans phpMyAdmin (Database/vroum_schema.sql)
+  username: "root"           # Utilisateur MySQL
+  password: ""               # Mot de passe (vide par défaut sous WampServer)
+  charset: "utf8mb4"         # Doit correspondre à l'interclassement utf8mb4_unicode_ci du schéma
+
 map:
-  provider: osm
-  default_lat: 3.8480
-  default_lng: 11.5021
-  default_zoom: 12
+  provider: "OpenStreetMap"  # Fournisseur de tuiles gratuit via GMap.NET
+  cache_offline: true        # Mise en cache locale des tuiles de la carte
+  refresh_interval_sec: 5    # Fréquence de rafraîchissement (secondes) du suivi GPS temps réel
